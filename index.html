@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cartão Interativo - Vendas de Salgados</title>
+    <title>Coxito — Escolha seu Combo</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         body {
@@ -11,14 +11,14 @@
             justify-content: center;
             align-items: center;
             flex-direction: column;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
             background-color: #f4f4f4;
             font-family: Arial, sans-serif;
         }
         .card {
             width: 100%;
-            max-width: 350px;
+            max-width: 380px;
             height: auto;
             margin: 20px;
             border-radius: 10px;
@@ -42,18 +42,20 @@
             text-align: center;
         }
         .card-front {
-            background-color: #28a745;
+            background-color: #e67e22;
             color: #ffffff;
+            padding: 20px 10px;
+            box-sizing: border-box;
         }
         .card-front h2 {
-            margin-top: 20px;
-            font-size: 24px;
+            margin: 15px 0 5px 0;
+            font-size: 28px;
             background-color: rgba(0, 0, 0, 0.2);
-            padding: 10px;
+            padding: 8px 16px;
             border-radius: 5px;
         }
         .card-front p {
-            margin-bottom: auto;
+            margin: 0;
             background-color: rgba(0, 0, 0, 0.2);
             padding: 10px;
             border-radius: 5px;
@@ -61,23 +63,29 @@
         }
         .card-front img {
             width: 150px;
-            height: auto;
-            margin-bottom: 20px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: #ffffff;
+            border: 4px solid rgba(255, 255, 255, 0.6);
+            margin-bottom: 5px;
         }
         .card-back h3 {
             margin-bottom: 10px;
-            font-size: 24px;
-            color: #28a745;
+            font-size: 22px;
+            color: #e67e22;
+        }
+        .group-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e67e22;
+            margin: 15px 0 8px 0;
+            text-align: left;
+            width: 100%;
         }
         .selection-options {
             text-align: left;
             margin-bottom: 15px;
-        }
-        .selection-options label {
-            font-size: 16px;
-            display: block;
-            margin-bottom: 5px;
-            color: #333333;
             width: 100%;
         }
         .selection-options .quantity-input {
@@ -85,21 +93,32 @@
             align-items: center;
             margin-bottom: 10px;
             justify-content: space-between;
+            gap: 6px;
+        }
+        .selection-options .quantity-input label {
+            font-size: 15px;
+            display: block;
+            color: #333333;
+            flex: 1;
+        }
+        .selection-options .quantity-input label small {
+            display: block;
+            color: #777777;
+            font-size: 13px;
         }
         .selection-options .quantity-input input[type="number"] {
-            width: 60px;
+            width: 55px;
             padding: 5px;
             font-size: 16px;
             text-align: center;
             border-radius: 5px;
             border: 1px solid #ccc;
             color: #333333;
-            margin: 0 10px;
         }
         .selection-options .quantity-input button {
-            padding: 5px 10px;
+            padding: 5px 12px;
             font-size: 16px;
-            background-color: #28a745;
+            background-color: #e67e22;
             color: white;
             border: none;
             border-radius: 5px;
@@ -112,9 +131,15 @@
         .progress-container {
             margin-top: 10px;
             text-align: center;
+            width: 100%;
         }
         .progress-container span {
             font-size: 24px;
+        }
+        .progress-container small {
+            display: block;
+            color: #777777;
+            margin-top: 4px;
         }
         .progress-bar {
             width: 100%;
@@ -126,7 +151,7 @@
         }
         .progress {
             height: 100%;
-            background-color: #28a745;
+            background-color: #e67e22;
             text-align: right;
             line-height: 20px;
             padding-right: 5px;
@@ -137,6 +162,18 @@
             margin-bottom: 15px;
             width: 100%;
         }
+        .address-input label, .name-input label, .payment-method label, .schedule-input label {
+            display: block;
+            text-align: left;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+        .schedule-input small {
+            display: block;
+            text-align: left;
+            color: #777777;
+            margin-top: 4px;
+        }
         .address-input input, .name-input input, .payment-method select, .schedule-input input {
             width: 100%;
             padding: 10px;
@@ -144,25 +181,33 @@
             border-radius: 5px;
             border: 1px solid #ccc;
             color: #333333;
+            box-sizing: border-box;
         }
-        .min-order-info, .total-info, .delivery-info {
+        .total-info, .delivery-info {
             font-size: 14px;
             color: #333333;
             background-color: #f4f4f4;
             padding: 10px;
             border-radius: 5px;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .total-info .total-line {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e67e22;
         }
         .delivery-info i {
             margin-right: 8px;
-            color: #28a745;
+            color: #e67e22;
         }
         .send-whatsapp {
-            background-color: #28a745;
+            background-color: #e67e22;
             color: white;
             border: none;
-            padding: 10px 20px;
+            padding: 12px 20px;
             border-radius: 5px;
             font-size: 18px;
             cursor: pointer;
@@ -171,7 +216,7 @@
             transition: background-color 0.3s;
         }
         .send-whatsapp:hover {
-            background-color: #218838;
+            background-color: #ca6f1e;
         }
         .social-buttons {
             display: flex;
@@ -249,7 +294,7 @@
         .loading-animation {
             width: 50px;
             height: 50px;
-            border: 6px solid #28a745;
+            border: 6px solid #e67e22;
             border-top-color: transparent;
             border-radius: 50%;
             animation: spin 1s linear infinite;
@@ -282,8 +327,7 @@
         .rating-stars input[type="radio"]:checked ~ label {
             color: #ffdd57;
         }
-        .rating-stars label:hover,
-        .rating-stars label:hover ~ label {
+        .rating-stars label:hover, .rating-stars label:hover ~ label {
             color: #ffdd57;
         }
         @media (max-width: 480px) {
@@ -297,17 +341,16 @@
             .card-front h2, .card-back h3 {
                 font-size: 20px;
             }
-            .selection-options label,
-            .address-input label {
+            .selection-options label, .address-input label {
                 font-size: 14px;
             }
-            .total-info, .min-order-info, .delivery-info {
+            .total-info, .delivery-info {
                 font-size: 14px;
                 padding: 8px;
             }
             .send-whatsapp {
                 font-size: 16px;
-                padding: 8px;
+                padding: 10px;
             }
             .social-buttons a {
                 font-size: 18px;
@@ -322,44 +365,27 @@
 <div class="card">
     <div class="card-inner">
         <div class="card-front">
-            <img src="https://raw.githubusercontent.com/wssalgados/Card-pio-WSsalgados/main/Design%20sem%20nome%20(5).png" alt="Logo WS Salgados" class="logo">
-            <h2>WS Salgados</h2>
+            <img src="data:image/jpeg;base64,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" alt="Coxito" class="logo">
+            <h2>Coxito</h2>
             <p>Escolha seu Combo!</p>
         </div>
         <div class="card-back">
-            <h3></h3>
-            <div class="selection-options">
-                <div class="quantity-input">
-                    <label for="presunto_queijo">Presunto e Queijo:</label>
-                    <button onclick="decreaseValue('presunto_queijo')">-</button>
-                    <input type="number" id="presunto_queijo" value="0" min="0">
-                    <button onclick="increaseValue('presunto_queijo')">+</button>
-                </div>
-                <div class="quantity-input">
-                    <label for="coxinha">Coxinha de Frango:</label>
-                    <button onclick="decreaseValue('coxinha')">-</button>
-                    <input type="number" id="coxinha" value="0" min="0">
-                    <button onclick="increaseValue('coxinha')">+</button>
-                </div>
-                <div class="quantity-input">
-                    <label for="travesseirinho">Travesseirinho de Carne:</label>
-                    <button onclick="decreaseValue('travesseirinho')">-</button>
-                    <input type="number" id="travesseirinho" value="0" min="0">
-                    <button onclick="increaseValue('travesseirinho')">+</button>
-                </div>
-                <div class="quantity-input">
-                    <label for="enroladinho">Enroladinho de Salsicha:</label>
-                    <button onclick="decreaseValue('enroladinho')">-</button>
-                    <input type="number" id="enroladinho" value="0" min="0">
-                    <button onclick="increaseValue('enroladinho')">+</button>
-                </div>
-            </div>
+            <h3>Monte seu pedido</h3>
+
+            <div class="group-title">Salgados — R$ 1,00 cada</div>
+            <div class="selection-options" id="salgados-list"></div>
+
+            <div class="group-title">Bandejas, churros e xarope</div>
+            <div class="selection-options" id="extras-list"></div>
+
             <div class="progress-container">
                 <span id="progress-emoji">😞</span>
                 <div class="progress-bar">
                     <div class="progress" id="progress-bar"></div>
                 </div>
+                <small id="progress-text">Faltam 50 salgados para o delivery grátis</small>
             </div>
+
             <div class="address-input">
                 <label for="address">Seu Endereço:</label>
                 <input type="text" id="address" placeholder="Rua, Número, Bairro">
@@ -371,25 +397,29 @@
             <div class="schedule-input">
                 <label for="schedule">Data e Hora de Entrega:</label>
                 <input type="datetime-local" id="schedule">
+                <small>Para festas (cento), encomende com 2 dias de antecedência.</small>
             </div>
             <div class="payment-method">
                 <label for="payment">Forma de Pagamento:</label>
                 <select id="payment">
-                    <option value="Cartão de Crédito">Cartão de Crédito</option>
-                    <option value="Dinheiro">Dinheiro</option>
                     <option value="PIX">PIX</option>
+                    <option value="Cartão de Crédito">Cartão de Crédito</option>
+                    <option value="Cartão de Débito">Cartão de Débito</option>
+                    <option value="Dinheiro">Dinheiro</option>
                 </select>
             </div>
-            <div class="min-order-info">
-                Lembrando que a nossa quantidade mínima é de 50 salgados.
-            </div>
-            <div class="total-info" id="total-info">
-                Total: R$ 0,00
-            </div>
+
             <div class="delivery-info">
                 <i class="fas fa-map-marker-alt"></i> Primavera do Leste<br>
-                <i class="fas fa-motorcycle"></i> Delivery Grátis para pedidos acima de 50 salgados dentro da cidade.
+                <i class="fas fa-motorcycle"></i> Delivery grátis para pedidos a partir de 50 salgados dentro da cidade. Abaixo de 50 salgados, taxa de entrega de R$ 15,00.
             </div>
+
+            <div class="total-info" id="total-info">
+                Subtotal: R$ 0,00<br>
+                Entrega: —<br>
+                <span class="total-line">Total: R$ 0,00</span>
+            </div>
+
             <button class="send-whatsapp" onclick="simulateSending()">Enviar Pedido pelo WhatsApp</button>
             <div class="loading-container" id="loading-container">
                 <div class="loading-animation"></div>
@@ -402,6 +432,7 @@
         </div>
     </div>
 </div>
+
 <div id="myModal" class="modal">
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
@@ -409,6 +440,7 @@
         <a href="https://wa.me/5566999982019?text=" id="confirm-link" class="send-whatsapp"><i class="fab fa-whatsapp"></i> Confirme seu pedido no <strong>WhatsApp</strong>!</a>
     </div>
 </div>
+
 <div class="rating-container" id="rating-container">
     <p>Avalie nossa qualidade:</p>
     <div class="rating-stars">
@@ -419,46 +451,101 @@
         <input type="radio" name="rating" id="star5"><label for="star5">★</label>
     </div>
 </div>
+
 <script>
+    // Cardápio Coxito — preços atuais (cento de salgados R$ 100,00 = R$ 1,00 cada)
+    const ITEMS = [
+        { id: 'bolinha_queijo', label: 'Bolinha de Queijo', price: 1.00, salgados: 1, group: 'salgados' },
+        { id: 'presunto_queijo', label: 'Presunto e Queijo', price: 1.00, salgados: 1, group: 'salgados' },
+        { id: 'coxinha', label: 'Coxinha de Frango', price: 1.00, salgados: 1, group: 'salgados' },
+        { id: 'travesseirinho', label: 'Travesseirinho de Carne', price: 1.00, salgados: 1, group: 'salgados' },
+        { id: 'enroladinho', label: 'Enroladinho de Salsicha', price: 1.00, salgados: 1, group: 'salgados' },
+        { id: 'bandejinha', label: 'Bandejinha de salgados (10 un)', price: 20.00, salgados: 10, group: 'extras' },
+        { id: 'churros_bandeja', label: 'Bandeja de churros (10 un)', price: 15.00, salgados: 0, group: 'extras' },
+        { id: 'churros_cento', label: 'Cento de churros (100 un)', price: 120.00, salgados: 0, group: 'extras' },
+        { id: 'xarope', label: 'Xarope de Jatobá e Guaco (300 ml)', price: 20.00, salgados: 0, group: 'extras' }
+    ];
+    const FREE_DELIVERY_FROM = 50; // salgados
+    const DELIVERY_FEE = 15.00;
+
+    const fmt = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+
+    function buildList(group, containerId) {
+        const container = document.getElementById(containerId);
+        ITEMS.filter(item => item.group === group).forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'quantity-input';
+            row.innerHTML =
+                '<label for="' + item.id + '">' + item.label +
+                '<small>' + fmt(item.price) + (item.salgados === 1 ? ' cada' : '') + '</small></label>' +
+                '<button type="button" onclick="decreaseValue(\'' + item.id + '\')">-</button>' +
+                '<input type="number" id="' + item.id + '" value="0" min="0">' +
+                '<button type="button" onclick="increaseValue(\'' + item.id + '\')">+</button>';
+            container.appendChild(row);
+        });
+    }
+    buildList('salgados', 'salgados-list');
+    buildList('extras', 'extras-list');
+
+    function getQty(id) {
+        return parseInt(document.getElementById(id).value) || 0;
+    }
+
     function increaseValue(id) {
         const input = document.getElementById(id);
-        input.value = parseInt(input.value) + 1;
+        input.value = (parseInt(input.value) || 0) + 1;
         calculateTotal();
     }
     function decreaseValue(id) {
         const input = document.getElementById(id);
-        if (parseInt(input.value) > 0) {
-            input.value = parseInt(input.value) - 1;
-        }
+        const v = parseInt(input.value) || 0;
+        if (v > 0) input.value = v - 1;
         calculateTotal();
     }
-    function calculateTotal() {
-        const pricePerUnit = 0.85;
-        const presunto_queijo = parseInt(document.getElementById('presunto_queijo').value) || 0;
-        const coxinha = parseInt(document.getElementById('coxinha').value) || 0;
-        const travesseirinho = parseInt(document.getElementById('travesseirinho').value) || 0;
-        const enroladinho = parseInt(document.getElementById('enroladinho').value) || 0;
-        let totalSalgados = presunto_queijo + coxinha + travesseirinho + enroladinho;
-        let totalPrice = (totalSalgados * pricePerUnit).toFixed(2);
 
-        // Atualizando a barra de progresso e emojis
+    function calculateTotal() {
+        let subtotal = 0;
+        let totalSalgados = 0;
+        let totalItems = 0;
+        const lines = [];
+        ITEMS.forEach(item => {
+            const qty = getQty(item.id);
+            if (qty > 0) {
+                subtotal += qty * item.price;
+                totalSalgados += qty * item.salgados;
+                totalItems += qty;
+                lines.push({ label: item.label, qty: qty, price: item.price });
+            }
+        });
+
+        const deliveryFee = totalItems === 0 ? 0 : (totalSalgados >= FREE_DELIVERY_FROM ? 0 : DELIVERY_FEE);
+        const total = subtotal + deliveryFee;
+
         const progressBar = document.getElementById('progress-bar');
         const progressEmoji = document.getElementById('progress-emoji');
-        let progressPercentage = (totalSalgados / 50) * 100;
+        const progressText = document.getElementById('progress-text');
+        let progressPercentage = (totalSalgados / FREE_DELIVERY_FROM) * 100;
         progressPercentage = progressPercentage > 100 ? 100 : progressPercentage;
         progressBar.style.width = progressPercentage + '%';
 
-        if (totalSalgados < 50) {
+        if (totalSalgados < FREE_DELIVERY_FROM) {
             progressEmoji.textContent = '😞';
-            progressBar.style.backgroundColor = '#dc3545'; // Vermelho para abaixo de 50 salgados
+            progressBar.style.backgroundColor = '#dc3545';
+            progressText.textContent = 'Faltam ' + (FREE_DELIVERY_FROM - totalSalgados) + ' salgados para o delivery grátis';
         } else {
             progressEmoji.textContent = '😃';
-            progressBar.style.backgroundColor = '#28a745'; // Verde para 50 ou mais salgados
+            progressBar.style.backgroundColor = '#e67e22';
+            progressText.textContent = 'Delivery grátis! 🎉';
         }
 
-        document.getElementById('total-info').textContent = `Total: R$ ${totalPrice}`;
-        return { totalSalgados, totalPrice, presunto_queijo, coxinha, travesseirinho, enroladinho };
+        document.getElementById('total-info').innerHTML =
+            'Subtotal: ' + fmt(subtotal) + '<br>' +
+            'Entrega: ' + (totalItems === 0 ? '—' : (deliveryFee === 0 ? 'Grátis' : fmt(deliveryFee))) + '<br>' +
+            '<span class="total-line">Total: ' + fmt(total) + '</span>';
+
+        return { subtotal, deliveryFee, total, totalSalgados, totalItems, lines };
     }
+
     function formatDateTime(dateTime) {
         const date = new Date(dateTime);
         const day = String(date.getDate()).padStart(2, '0');
@@ -468,15 +555,16 @@
         const minutes = String(date.getMinutes()).padStart(2, '0');
         return `${day}/${month}/${year} ${hours}:${minutes}`;
     }
+
     function simulateSending() {
-        const { totalSalgados, totalPrice, presunto_queijo, coxinha, travesseirinho, enroladinho } = calculateTotal();
+        const { subtotal, deliveryFee, total, totalSalgados, totalItems, lines } = calculateTotal();
         const address = document.getElementById('address').value;
         const name = document.getElementById('user-name').value;
         const payment = document.getElementById('payment').value;
         const schedule = document.getElementById('schedule').value;
 
-        if (totalSalgados < 50) {
-            alert("A quantidade mínima é de 50 salgados. Por favor, ajuste a quantidade.");
+        if (totalItems === 0) {
+            alert("Escolha ao menos um item para fazer o pedido.");
             return;
         }
         if (!address) {
@@ -495,23 +583,22 @@
         const formattedSchedule = formatDateTime(schedule);
 
         let messageHtml = `Olá, gostaria de fazer um pedido:<br>`;
-        if (presunto_queijo > 0) messageHtml += `<span style="color: #007bff;">Presunto e Queijo:</span> ${presunto_queijo} unidades<br>`;
-        if (coxinha > 0) messageHtml += `<span style="color: #dc3545;">Coxinha de Frango:</span> ${coxinha} unidades<br>`;
-        if (travesseirinho > 0) messageHtml += `<span style="color: #28a745;">Travesseirinho de Carne:</span> ${travesseirinho} unidades<br>`;
-        if (enroladinho > 0) messageHtml += `<span style="color: #ffc107;">Enroladinho de Salsicha:</span> ${enroladinho} unidades<br>`;
+        lines.forEach(line => {
+            messageHtml += `${line.label}: ${line.qty} un — ${fmt(line.qty * line.price)}<br>`;
+        });
         messageHtml += `<br><span style="color: #6c757d;">Endereço:</span> ${address}<br>`;
         messageHtml += `<span style="color: #6c757d;">Nome:</span> ${name}<br>`;
         messageHtml += `<span style="color: #6c757d;">Data e Hora de Entrega:</span> ${formattedSchedule}<br>`;
         messageHtml += `<span style="color: #6c757d;">Forma de Pagamento:</span> ${payment}<br>`;
-        messageHtml += `<br><span style="color: #6c757d;">Total:</span> ${totalSalgados} salgados<br>`;
-        messageHtml += `<span style="color: #28a745;">Valor Total:</span> R$ ${totalPrice}`;
+        messageHtml += `<br>Subtotal: ${fmt(subtotal)}<br>`;
+        messageHtml += `Entrega: ${deliveryFee === 0 ? 'Grátis' : fmt(deliveryFee)}<br>`;
+        messageHtml += `<span style="color: #e67e22;">Valor Total:</span> ${fmt(total)}`;
 
         let messageText = `Olá, gostaria de fazer um pedido:\n`;
-        if (presunto_queijo > 0) messageText += `Presunto e Queijo: ${presunto_queijo} unidades\n`;
-        if (coxinha > 0) messageText += `Coxinha de Frango: ${coxinha} unidades\n`;
-        if (travesseirinho > 0) messageText += `Travesseirinho de Carne: ${travesseirinho} unidades\n`;
-        if (enroladinho > 0) messageText += `Enroladinho de Salsicha: ${enroladinho} unidades\n`;
-        messageText += `\nEndereço: ${address}\nNome: ${name}\nData e Hora de Entrega: ${formattedSchedule}\nForma de Pagamento: ${payment}\n\nTotal: ${totalSalgados} salgados\nValor Total: R$ ${totalPrice}`;
+        lines.forEach(line => {
+            messageText += `${line.label}: ${line.qty} un — ${fmt(line.qty * line.price)}\n`;
+        });
+        messageText += `\nEndereço: ${address}\nNome: ${name}\nData e Hora de Entrega: ${formattedSchedule}\nForma de Pagamento: ${payment}\n\nSubtotal: ${fmt(subtotal)}\nEntrega: ${deliveryFee === 0 ? 'Grátis' : fmt(deliveryFee)}\nValor Total: ${fmt(total)}`;
 
         document.getElementById('order-summary').innerHTML = messageHtml;
         document.getElementById('confirm-link').href = `https://wa.me/5566999982019?text=${encodeURIComponent(messageText)}`;
@@ -531,9 +618,15 @@
         document.getElementById('myModal').style.display = 'none';
         showRating();
     }
+
+    function showRating() {
+        document.getElementById('rating-container').style.display = 'block';
+    }
+
     document.querySelectorAll('input[type="number"]').forEach(input => {
         input.addEventListener('input', calculateTotal);
     });
+    calculateTotal();
 </script>
 </body>
 </html>
