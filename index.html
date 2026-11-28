@@ -375,6 +375,9 @@
             <div class="group-title">Salgados — R$ 1,00 cada</div>
             <div class="selection-options" id="salgados-list"></div>
 
+            <div class="group-title">Cento para festas</div>
+            <div class="selection-options" id="cento-list"></div>
+
             <div class="group-title">Bandejas e churros</div>
             <div class="selection-options" id="extras-list"></div>
 
@@ -466,6 +469,7 @@
         { id: 'coxinha', label: 'Coxinha de Frango', price: 1.00, salgados: 1, group: 'salgados' },
         { id: 'travesseirinho', label: 'Travesseirinho de Carne', price: 1.00, salgados: 1, group: 'salgados' },
         { id: 'enroladinho', label: 'Enroladinho de Salsicha', price: 1.00, salgados: 1, group: 'salgados' },
+        { id: 'cento_sortido', label: 'Cento de salgados sortido (100 un)', price: 100.00, salgados: 100, group: 'cento' },
         { id: 'bandejinha', label: 'Bandejinha de salgados (10 un)', price: 20.00, salgados: 10, group: 'extras' },
         { id: 'churros_bandeja', label: 'Bandeja de churros (10 un)', price: 15.00, salgados: 0, group: 'extras' },
         { id: 'churros_cento', label: 'Cento de churros (100 un)', price: 120.00, salgados: 0, group: 'extras' }
@@ -490,6 +494,7 @@
         });
     }
     buildList('salgados', 'salgados-list');
+    buildList('cento', 'cento-list');
     buildList('extras', 'extras-list');
 
     function getQty(id) {
